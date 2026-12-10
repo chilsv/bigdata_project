@@ -8,14 +8,21 @@
 ## Dataset
 ### Movie Bechdel Test Scores
 URL: https://www.kaggle.com/datasets/alisonyao/movie-bechdel-test-scores?resource=download&select=Bechdel_detailed.csv
+
 License: Attribution-NonCommercial 4.0 International
+
 Download date: 2026-11-30
+
 Size: 798 kB
 
 ### Movies Box office
-URL: https://www.kaggle.com/datasets/alisonyao/movie-bechdel-test-scores?resource=download&select=Bechdel_detailed.csv
+
+URL: https://www.scrapetable.com/datasets/movies
+
 License: CC BY 4.0
+
 Download date: 2026-12-09
+
 Size: 836 kB
 
 ## Problem statement
