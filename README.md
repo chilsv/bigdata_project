@@ -17,7 +17,7 @@ Size: 798 kB
 
 ### Movies Box office
 
-URL: https://www.scrapetable.com/datasets/movies
+URL: https://www.scrapetable.com/datasets/movies?file=0
 
 License: CC BY 4.0
 
