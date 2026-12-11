@@ -35,3 +35,4 @@ The pipeline breaks down the data by decade, genre, and median budget and revenu
 
 ## Procedure for reproduction
 .
+We will join the two tables using the IMDB id of each movie. However, in the 'movies' table, this id is like 'tt10000000', while in the 'bechdel' table it is like 10000000.0.

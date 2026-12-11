@@ -1,0 +1,18 @@
+[project]
+name = "bigdata-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "g-chaouiroqi-ece", email = "ghali.chaouiroqi@edu.ece.fr" },
+    { name = "i-bide-ece", email = "ilan.bide@edu.ece.fr" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+bigdata-project = "bigdata_project:main"
+
+[build-system]
+requires = ["uv_build>=0.12.10,<0.13.0"]
+build-backend = "uv_build"
