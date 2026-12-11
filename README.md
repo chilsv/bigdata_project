@@ -31,7 +31,12 @@ Our project builds an ELT pipeline that extracts Bechdel test ratings for ~9,700
 The pipeline breaks down the data by decade, genre, and median budget and revenue for passing versus failing films.
 
 ## S3 paths
-.
+s3://user-i-bide-ece/bronze
+s3://user-i-bide-ece/silver
+s3://user-i-bide-ece/gold
+s3://user-g-chaouiroqi-ece/bronze
+s3://user-g-chaouiroqi-ece/silver
+s3://user-g-chaouiroqi-ece/gold
 
 ## Procedure for reproduction
 .
