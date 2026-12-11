@@ -32,32 +32,48 @@ The pipeline breaks down the data by decade, genre, and median budget and revenu
 
 ## S3 paths
 s3://user-i-bide-ece/bronze
+
 s3://user-i-bide-ece/silver
+
 s3://user-i-bide-ece/gold
+
 s3://user-g-chaouiroqi-ece/bronze
+
 s3://user-g-chaouiroqi-ece/silver
+
 s3://user-g-chaouiroqi-ece/gold
 
 ## Procedure for reproduction
-.
+Set up the environment variables.
+```bash
 GIT_REPO_NAME="bigdata_project"
 export BUCKET_NAME="s3://$KUBERNETES_NAMESPACE"
+```
 
+Clone the repository and enter into it.
+``` bash
 git clone https://github.com/chilsv/bigdata_project
+cd bigdata_project
+```
 
-S3 credentials
 
+Copy the S3 crendtials and make sure they are valid.
+
+
+Copy the raw data sets into the bronze folder in S3.
+``` bash
 aws s3 --profile 'default' cp data/Bechdel_detailed.csv "$BUCKET_NAME/bronze/bechdel.csv"
 aws s3 --profile 'default' cp data/movies-box-office.csv "$BUCKET_NAME/bronze/movies.csv"
+```
 
-cat > init.sql <<SQL
-SET VARIABLE bucket = $BUCKET_NAME;
-SET TimeZone = 'UTC';
-SQL
-cat init.sql
+Install dbt from uv.
+``` bash
+uv add dbt-duckdb
+```
 
-uv run dbt init medallion --skip-profile-setup
-
+Run the pipeline to create the final parquet file dataset in S3 (gold layer).
+``` bash
 uv run dbt run --project-dir ./medallion --profiles-dir ./medallion
+```
 
 We will join the two tables using the IMDB id of each movie. However, in the 'movies' table, this id is like 'tt10000000', while in the 'bechdel' table it is like 10000000.0.

@@ -3,7 +3,7 @@ bigdata_project:
   outputs:
     dev:
       type: duckdb
-      path: './analytics.duckdb'
+      path: 'database.duckdb'
       extensions:
         - httpfs
       secrets:
