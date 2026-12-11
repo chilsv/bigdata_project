@@ -4,3 +4,5 @@
 __pycache__/
 *.duckdb
 init.sql
+logs/
+target/
