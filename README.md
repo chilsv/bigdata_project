@@ -40,4 +40,24 @@ s3://user-g-chaouiroqi-ece/gold
 
 ## Procedure for reproduction
 .
+GIT_REPO_NAME="bigdata_project"
+export BUCKET_NAME="s3://$KUBERNETES_NAMESPACE"
+
+git clone ...
+
+S3 credentials
+
+aws s3 --profile 'default' cp data/Bechdel_detailed.csv "$BUCKET_NAME/bronze/bechdel.csv"
+aws s3 --profile 'default' cp data/movies-box-office.csv "$BUCKET_NAME/bronze/movies.csv"
+
+cat > init.sql <<SQL
+SET VARIABLE bucket = $BUCKET_NAME;
+SET TimeZone = 'UTC';
+SQL
+cat init.sql
+
+uv run dbt init medallion --skip-profile-setup
+
+uv run dbt run --project-dir ./medallion --profiles-dir ./medallion
+
 We will join the two tables using the IMDB id of each movie. However, in the 'movies' table, this id is like 'tt10000000', while in the 'bechdel' table it is like 10000000.0.
