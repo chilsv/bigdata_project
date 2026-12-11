@@ -43,7 +43,7 @@ s3://user-g-chaouiroqi-ece/gold
 GIT_REPO_NAME="bigdata_project"
 export BUCKET_NAME="s3://$KUBERNETES_NAMESPACE"
 
-git clone ...
+git clone https://github.com/chilsv/bigdata_project
 
 S3 credentials
 
